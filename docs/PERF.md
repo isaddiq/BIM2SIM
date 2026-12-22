@@ -2,7 +2,7 @@
 
 This file has two parts: the finished app, and the baseline measured before and after Phase 1 of the conversion.
 
-**Machine for all numbers:** Windows 11, integrated Intel UHD Graphics (0x9A60) through Direct3D 11, installed Chrome in headless mode, Node.js 26. They come from this one laptop and do not predict other hardware.
+**Machine for all numbers:** Windows 11, integrated Intel UHD Graphics (0x9A60) through Direct3D 11, installed Chrome in headless mode, Node.js 26. They come from this one laptop and do not predict other hardware. The measuring scripts are kept with the tests, outside the repository.
 
 # Part 1: the finished app, 2026-12-23
 
@@ -19,12 +19,12 @@ All compiled JavaScript together is 275,599 bytes gzipped, of which 18,799 bytes
 
 ## Playback
 
-Median time per frame until the graphics card has finished, on a canvas of 1032 × 692 pixels. Repeat with `npm run bench`.
+Median time per frame until the graphics card has finished, on a canvas of 1032 × 692 pixels.
 
 | Model | Elements | Plain model | Playback | With construction site | With site, surroundings and shadows | Generate the schedule |
 |---|---|---|---|---|---|---|
 | `Sample4D.ifc` | 115 | 1.8 ms (135 draw calls) | 1.2 ms (4) | 1.8 ms | 4.1 ms | 0.5 s |
-| `LargeBuilding.ifc` | 114 | not recorded | 1.5 ms | 2.0 ms | 4.2 ms | not recorded |
+| `LargeBuilding.ifc` | 114 | 2.2 ms (159) | 1.5 ms (4) | 2.1 ms | 4.2 ms | 0.3 s |
 | `ResearchCentre.ifc` | 680 | 6.2 ms (748) | 1.9 ms (4) | 2.3 ms | 4.9 ms | 0.3 s |
 | Generated model | 5,328 | 20.6 ms (5,329) | 3.9 ms | 4.0 ms | 6.6 ms | 1.5 s |
 
@@ -34,7 +34,7 @@ Median time per frame until the graphics card has finished, on a canvas of 1032 
 
 ## Video export
 
-`ResearchCentre.ifc` with cost, construction site and real surroundings, encoded as H.264. Repeat with `node scripts/readme-media.mjs`.
+`ResearchCentre.ifc` with cost, construction site and real surroundings, encoded as H.264.
 
 | Video | Frames | Time to make | File size |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Median time per frame until the graphics card has finished, on a canvas of 1032 
 
 # Part 2: before and after Phase 1
 
-"Before" is the unmodified BIM2REUSE code (commit `e2b6625`), "after" is the code at the end of Phase 1. Both were measured one after the other in the same session. Repeat with `node scripts/measure-perf.mjs`.
+"Before" is the unmodified BIM2REUSE code (commit `e2b6625`), "after" is the code at the end of Phase 1. Both were measured one after the other in the same session.
 
 The 3D canvas was 712 × 722 pixels in a 1600 × 1000 window. The frame rate is uncapped, so it can exceed the screen's refresh rate.
 

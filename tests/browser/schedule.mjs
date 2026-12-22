@@ -24,10 +24,18 @@ runBrowserTest('schedule', async (t) => {
   await nav('Gantt');
   await sleep(300);
   check('the Gantt module says that there is no schedule yet', (await text()).includes('No schedule yet'));
+  // A save that is still running must not undo what happens in the meantime.
+  await page.evaluate(() => { const save = ProjectStore.save; window.__held = false; ProjectStore.save = async function (...a) { const r = await save.apply(this, a); window.__held = true; await new Promise(go => { window.__release = go; }); ProjectStore.save = save; return r; }; });
+  await button('Save', '.topbar');
+  await page.waitForFunction(() => window.__held, { timeout: 30000 });
   const t0 = Date.now();
   await auto();
   await page.waitForSelector('.sum-kpis', { timeout: 60000 });
   check('one click generates the schedule', true, `${((Date.now() - t0) / 1000).toFixed(1)} s with quantities, ${(await kpis()).join(' / ')}`);
+  await page.evaluate(() => window.__release());
+  await t.settle();
+  await sleep(200);
+  check('a save that finishes later keeps the new schedule', (await kpis()).length === 4);
   const sum = await text();
   check('the summary lists the assumptions', /example production rates/i.test(sum) && /Crews per trade are defaults/.test(sum) && /planning aid/i.test(sum));
   await t.shot('10-summary');

@@ -249,7 +249,7 @@ Every source module is also listed in `index.html` and `scripts/build.mjs`, and 
 
 ## 6. Decisions
 
-All recommendations below were approved on 2026-12-23.
+All recommendations below were approved on 2026-12-23. D5 was reversed later that day: the counter is back at the owner's request, in Settings, and the privacy texts name it.
 
 | # | Question | Recommendation |
 |---|---|---|

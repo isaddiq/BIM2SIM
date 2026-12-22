@@ -322,6 +322,35 @@ function ProjectDashboard({ project, model, summary, spatial, saveInfo, onOpenMo
 // ---------------------------------------------------------------------------
 // Settings
 // ---------------------------------------------------------------------------
+/**
+ * Visitor counter of the site owner (Flag Counter). It is a picture on a server of flagcounter.com, and
+ * every request for it counts one visit, so the app asks for it once when the page opens, whichever link
+ * led there. Copies on this computer are not counted. No model or project data is sent.
+ */
+const VISITOR_COUNTER = {
+  page: 'https://info.flagcounter.com/9lhY',
+  image: 'https://s05.flagcounter.com/count2/9lhY/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_250/viewers_0/labels_1/pageviews_0/flags_0/percent_0/',
+};
+function countVisit(host) {
+  if (!host || /^(localhost|127\.|\[::1\])/.test(host)) return false;
+  new Image().src = VISITOR_COUNTER.image;
+  return true;
+}
+
+function VisitorCard() {
+  const [failed, setFailed] = useState(false);
+  return (
+    <section className="card settings-card">
+      <h2>Visitors</h2>
+      <p className="muted">Countries of the people who opened this site. Flag Counter counts them by IP address; your models are not sent.</p>
+      <a className="visitor-counter" href={VISITOR_COUNTER.page} target="_blank" rel="noopener noreferrer">
+        {failed ? 'Open the visitor statistics' : <img src={VISITOR_COUNTER.image} alt="Flag Counter: visitors by country" onError={() => setFailed(true)} />}
+      </a>
+      {failed && <p className="muted">The counter did not load. An ad blocker may be stopping it.</p>}
+    </section>
+  );
+}
+
 function SettingsPage({ prefs, setPrefs, themePref, setThemePref, onClearProjects, onResetLayout, toast }) {
   const [usage, setUsage] = useState(null);
   const [estimate, setEstimate] = useState(null);
@@ -393,6 +422,8 @@ function SettingsPage({ prefs, setPrefs, themePref, setThemePref, onClearProject
           </div>
         </section>
 
+        <VisitorCard />
+
         <section className="card settings-card">
           <h2>About</h2>
           <p>{APP_INFO.name} {APP_INFO.version} · project format v{PROJECT_VERSION} · web-ifc 0.0.35 · Three.js 0.160 · React 18.3</p>
@@ -403,4 +434,4 @@ function SettingsPage({ prefs, setPrefs, themePref, setThemePref, onClearProject
   );
 }
 
-Object.assign(window, { MODULES, SETTINGS_MODULE, moduleById, ModuleNav, StartPage, ProjectDashboard, SettingsPage, WorkflowStrip, formatBytes, formatWhen, projectSourceText });
+Object.assign(window, { MODULES, SETTINGS_MODULE, moduleById, ModuleNav, StartPage, ProjectDashboard, SettingsPage, countVisit, WorkflowStrip, formatBytes, formatWhen, projectSourceText });

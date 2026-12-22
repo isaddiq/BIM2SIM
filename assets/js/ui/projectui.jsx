@@ -163,7 +163,7 @@ function HelpDialog({ onClose, onOpenModule }) {
           <p>Elements are referenced by their IFC GlobalId, so views, selection sets and issues survive reopening a project and carry over to a revised model whose elements keep their GlobalIds.</p>
           <p>IFC files are never uploaded, and videos are encoded on this device. The page sends requests in these cases only:</p>
           <ul>
-            <li>Loading the page: React comes from unpkg and the fonts from Google Fonts.</li>
+            <li>Loading the page: React comes from unpkg and the fonts from Google Fonts. The visitor counter comes from flagcounter.com, which sees your IP address and counts visits by country.</li>
             <li>When you search for an address: its text goes to Nominatim or Photon, then its coordinates to OpenFreeMap, VersaTiles or an Overpass server. These are free services with OpenStreetMap data and need no account. The result is saved with the project, so it is not requested again.</li>
           </ul>
           <p>Price levels, price indices and exchange rates are part of the site, each with its source and date, so the cost estimate sends nothing.</p>

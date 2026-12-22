@@ -315,6 +315,9 @@
     useEffect(() => {
       refreshRecent();
     }, [refreshRecent]);
+    useEffect(() => {
+      countVisit(window.location.hostname);
+    }, []);
     const registry = useMemo(() => model ? buildElementRegistry(model, "source") : null, [model]);
     const spatial = useMemo(() => {
       if (!model) return null;
@@ -504,7 +507,7 @@
       setSaving(true);
       try {
         await ProjectStore.save(snapshot, filesRef.current);
-        setProject(snapshot);
+        setProject((p) => p.id !== project.id ? p : { ...p, ...asName ? { id: snapshot.id, name: snapshot.name, createdAt: snapshot.createdAt } : null, updatedAt: snapshot.updatedAt, app: snapshot.app, viewer: snapshot.viewer });
         setSaved({ sig, name: snapshot.name, sha: modelSha, at: now, auto });
         setSaveError(null);
         refreshRecent();

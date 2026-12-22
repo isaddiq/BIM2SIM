@@ -52,10 +52,14 @@ export async function runBrowserTest(name, fn, { gpu = !!process.env.GPU } = {})
     const page = await browser.newPage();
     await page.setViewport({ width: 1600, height: 1000 });
     page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));
-    page.on('console', m => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
-    page.on('requestfailed', r => { if (!/fonts\.g|^blob:/.test(r.url())) errors.push(`request failed: ${r.url()}`); });
+    // Tests must not count as visitors, so the counter is blocked.
+    const counter = /flagcounter\.com/;
+    page.on('console', m => { if (m.type() === 'error' && !counter.test(m.location().url || '')) errors.push(`console: ${m.text()}`); });
+    page.on('requestfailed', r => { if (!/fonts\.g|^blob:/.test(r.url()) && !counter.test(r.url())) errors.push(`request failed: ${r.url()}`); });
     page.on('request', r => { const u = new URL(r.url()); if (/^http/.test(u.protocol) && u.host !== new URL(base).host) hosts.add(u.host); });
     const cdp = await page.createCDPSession();
+    await cdp.send('Network.enable');
+    await cdp.send('Network.setBlockedURLs', { urls: ['*flagcounter.com*'] });
     await cdp.send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
     const t = {
       page, browser, base, check, errors, hosts, downloads,

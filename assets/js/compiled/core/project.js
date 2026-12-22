@@ -2,7 +2,7 @@
   const PROJECT_FORMAT = "bim2sim-project";
   const PROJECT_VERSION = 3;
   const OLDEST_READABLE_VERSION = 3;
-  const APP_INFO = { name: "BIM2SIM", version: "0.1.0" };
+  const APP_INFO = { name: "BIM2SIM", version: "1.0.0" };
   function newId() {
     if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
     return "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);

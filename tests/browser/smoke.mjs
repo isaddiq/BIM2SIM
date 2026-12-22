@@ -183,7 +183,13 @@ runBrowserTest('smoke', async (t) => {
   const stores = await page.evaluate(async () => ({ dbs: (await indexedDB.databases()).map(d => d.name), keys: Object.keys(localStorage) }));
   check('browser storage uses only BIM2SIM names', stores.dbs.join() === 'bim2sim' && stores.keys.length > 0 && stores.keys.every(k => k.startsWith('bim2sim-')), JSON.stringify(stores));
 
-  // 8. Every module page
+  // 8. Visitor counter: every visit to the public site, none to a local copy
+  const before = [...hosts].some(h => /flagcounter/.test(h));
+  const local = await page.evaluate(() => countVisit(location.hostname)), site = await page.evaluate(() => countVisit('isaddiq.github.io'));
+  await sleep(300);
+  check('a visit is counted on the public site and not on this computer', !before && !local && site && [...hosts].some(h => /flagcounter/.test(h)));
+
+  // 9. Every module page
   const banned = [];
   for (const m of MODULES) {
     await clickNav(m);
@@ -193,8 +199,9 @@ runBrowserTest('smoke', async (t) => {
   }
   check('no wording of removed modules in any module', !banned.length, banned.join(', '));
   await shot('06-settings');
+  check('Settings links to the visitor counter, also when it is blocked', await page.$eval('.visitor-counter', a => a.href === 'https://info.flagcounter.com/9lhY' && /visitor statistics/.test(a.textContent)));
 
-  // 9. Dark theme
+  // 10. Dark theme
   await clickButton('Dark', '.settings-card');
   await clickNav('Overview');
   await sleep(400);
@@ -206,5 +213,5 @@ runBrowserTest('smoke', async (t) => {
   await clickNav('Settings');
   await clickButton('Light', '.settings-card');
 
-  check('nothing is loaded from hosts other than React and the fonts', [...hosts].every(h => ['unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(h)), [...hosts].join(', '));
+  check('nothing is loaded from hosts other than React, the fonts and the visitor counter', [...hosts].every(h => ['s05.flagcounter.com', 'unpkg.com', 'fonts.googleapis.com', 'fonts.gstatic.com'].includes(h)), [...hosts].join(', '));
 });

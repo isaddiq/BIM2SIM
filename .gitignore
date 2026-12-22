@@ -4,5 +4,13 @@
 # Development dependencies (tests and build only; the site needs none)
 node_modules/
 
-# Browser test output
-tests/browser/output/
+# Kept on this computer only: the site does not need them.
+# The tests, the CI workflow that runs them, the scripts that use their browser helpers, and the
+# working notes of the conversion.
+tests/
+.github/
+docs/
+scripts/measure-perf.mjs
+scripts/readme-media.mjs
+scripts/render-icons.mjs
+scripts/render-og.mjs

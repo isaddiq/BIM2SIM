@@ -35,7 +35,7 @@ test('committed compiled output is up to date with the sources', async () => {
 
 test('no removed module, branding or tracker in the served application', () => {
   const files = ['index.html', 'site.webmanifest', 'sitemap.xml', 'assets/css/main.css', 'assets/ifc/ResearchCentre.ifc', ...readdirSync(path.join(ROOT, 'assets/logos')).filter(f => f.endsWith('.svg')).map(f => `assets/logos/${f}`), ...[...SOURCES, ...LAZY].map(s => `assets/js/${s}`)];
-  const banned = /bim2reuse|circular (construction|workflow|data|modules)|passport|survey|deconstruct|carbon|material bank|reuse (assess|match|screen)|HiGHS|flagcounter|\brobotic|BIM2Bot/i;
+  const banned = /bim2reuse|circular (construction|workflow|data|modules)|passport|survey|deconstruct|carbon|material bank|reuse (assess|match|screen)|HiGHS|\brobotic|BIM2Bot/i;
   for (const f of files) {
     const lines = readFileSync(path.join(ROOT, f), 'utf8').split('\n')
       // project.jsx names BIM2REUSE to refuse its projects and to keep the browser stores apart.

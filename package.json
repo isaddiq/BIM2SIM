@@ -1,6 +1,6 @@
 {
   "name": "bim2sim",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "BIM2SIM: from IFC model to construction schedule and 4D simulation, entirely in the browser.",
   "homepage": "https://isaddiq.github.io/BIM2SIM/",
