@@ -1,0 +1,31 @@
+{
+  "name": "bim2sim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BIM2SIM: from IFC model to construction schedule and 4D simulation, entirely in the browser.",
+  "homepage": "https://isaddiq.github.io/BIM2SIM/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isaddiq/BIM2SIM.git"
+  },
+  "bugs": "https://github.com/isaddiq/BIM2SIM/issues",
+  "author": "Saddiq (https://isaddiq.github.io/)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npx --yes serve .",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node tests/browser/all.mjs",
+    "bench": "node tests/browser/bench.mjs",
+    "test:all": "npm run build && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.5",
+    "mp4-muxer": "5.2.2",
+    "puppeteer-core": "^23.11.1",
+    "three": "0.160.0",
+    "web-ifc": "^0.0.35",
+    "webm-muxer": "5.1.4"
+  }
+}

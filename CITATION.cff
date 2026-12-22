@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "BIM2SIM: From IFC model to construction schedule and 4D simulation"
+abstract: "A static web application that generates an editable construction schedule from an IFC model, simulates it in 3D, and exports it as video, data files and IFC. All processing takes place in the browser."
+authors:
+  - name: "Saddiq"
+    website: "https://isaddiq.github.io/"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+url: "https://isaddiq.github.io/BIM2SIM/"
+repository-code: "https://github.com/isaddiq/BIM2SIM"
+keywords:
+  - 4D BIM
+  - construction scheduling
+  - Gantt chart
+  - IFC
+  - openBIM
+  - critical path method

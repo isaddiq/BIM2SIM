@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 80" width="312" height="80" role="img" aria-labelledby="title">
+  <title id="title">BIM2SIM</title>
+  <g transform="translate(4 4) scale(.75)">
+  <rect x=".5" y=".5" width="95" height="95" rx="21.5" fill="#143A75" stroke="#3D66A8"/>
+  <rect x="17" y="22" width="34" height="12" rx="3" fill="#7DB0FF"/>
+  <rect x="31" y="42" width="38" height="12" rx="3" fill="#BCD6FF"/>
+  <rect x="17" y="62" width="36" height="12" rx="3" fill="#7DB0FF"/>
+  <path d="M61 58.6v18.8a1.6 1.6 0 0 0 2.4 1.4l15.8-9.4a1.6 1.6 0 0 0 0-2.8l-15.8-9.4a1.6 1.6 0 0 0-2.4 1.4Z" fill="#FFC45C"/>
+  </g>
+  <g transform="translate(88 12)" fill-rule="evenodd">
+    <path fill="#16243A" d="M0 0h13c7.4 0 11.4 3.4 11.4 9.1 0 3.8-1.9 6.5-5 7.8 4.6 1.2 7 4.3 7 8.9 0 6.5-4.6 10.2-12.4 10.2H0Zm6.6 5.7v8.9h5.9c3.5 0 5.4-1.6 5.4-4.5 0-2.8-1.9-4.4-5.4-4.4Zm0 14.4v10.2h6.8c4.1 0 6.2-1.8 6.2-5.1 0-3.2-2.1-5.1-6.2-5.1ZM32 0h6.7v36H32ZM46.2 0h7.2l9.4 19L72.2 0h7.2v36h-6.5V11.7l-8.1 16.1h-4L52.7 11.7V36h-6.5ZM86 5.5C89 1.6 93.3-.5 98.4-.5c7.1 0 11.8 4 11.8 10 0 5.1-2.7 8-7.5 12.5l-8.8 8.2h16.7V36H85.2v-5.2l13.1-12.6c3.6-3.5 5.3-5.3 5.3-8.1 0-3-2.1-4.7-5.4-4.7-3.2 0-5.6 1.5-7.9 4.1Z"/>
+    <g fill="#1F5FBF"><path transform="translate(-97)" d="M217.3 26.8c3 2.6 6.6 4 10.7 4 4 0 6.2-1.7 6.2-4.4 0-2.6-1.7-3.8-7.1-5.1-7.9-1.9-11.8-4.7-11.8-11 0-6.4 5.1-10.9 12.5-10.9 4.9 0 8.9 1.5 12.3 4.3l-3.5 4.8c-2.8-2.2-5.8-3.4-8.9-3.4-3.6 0-5.6 1.7-5.6 4.2 0 2.6 1.8 3.8 7.3 5.1 7.7 1.8 11.6 4.9 11.6 10.9 0 6.9-5.2 11.3-13.2 11.3-5.5 0-10.6-1.9-14.1-5.1Z"/><path d="M151 0h6.7v36H151Z"/><path transform="translate(119)" d="M46.2 0h7.2l9.4 19L72.2 0h7.2v36h-6.5V11.7l-8.1 16.1h-4L52.7 11.7V36h-6.5Z"/></g>
+  </g>
+  <text x="88" y="66" fill="#56657D" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="500">From IFC model to 4D simulation</text>
+</svg>

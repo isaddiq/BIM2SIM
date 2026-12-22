@@ -1,0 +1,15 @@
+{
+  "name": "BIM2SIM",
+  "short_name": "BIM2SIM",
+  "description": "From IFC model to construction schedule and 4D simulation, entirely in the browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#143a75",
+  "icons": [
+    { "src": "assets/logos/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/logos/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/logos/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

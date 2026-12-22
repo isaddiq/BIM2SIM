@@ -1,0 +1,6 @@
+# Same bytes on every platform, so SHA-256 hashes and size measurements agree.
+* text=auto eol=lf
+*.ifc text eol=lf
+*.png binary
+*.webp binary
+*.wasm binary
